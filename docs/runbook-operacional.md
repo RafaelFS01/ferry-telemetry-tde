@@ -283,7 +283,7 @@ Para descobrir os endereços gerados pela AWS na sua conta, execute:
 terraform -chdir=terraform output -raw alb_dns_name
 
 # Obtém o IP público da EC2 que simula o Barco
-terraform -chdir=terraform output -raw boat_public_ip
+terraform -chdir=terraform output -raw ec2_barco_elastic_ip
 ```
 
 Com esses valores, acesse os serviços por qualquer navegador ou terminal:
@@ -316,7 +316,7 @@ Se você ou sua equipe possuírem um domínio registrado (por exemplo, `rioswesl
   | `https://capitao.rioswesley.com.br/` | Painel do Capitão | HTTPS (:443 via ALB com HTTP 301 redirect para a EC2) |
   | `telemetry.rioswesley.com.br:50051` | Ingestão gRPC | HTTP/2 mTLS com a CA do projeto |
 
-*(Para detalhes da sequência de validação do certificado público ACM, consulte [docs/dns.md](file:///c:/Users/rafa_/Cursor/ferry-telemetry-tde/docs/dns.md)).*
+*(Para detalhes da sequência de validação do certificado público ACM, consulte [docs/dns.md](./dns.md)).*
 
 ---
 
