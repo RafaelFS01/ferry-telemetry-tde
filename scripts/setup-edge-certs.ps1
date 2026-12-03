@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # Script de Configuração mTLS da Borda (EC2 Barco)
 # Projeto: ferry-telemetry-tde
 #
@@ -88,11 +88,11 @@ try {
     Write-Host "`n[4/4] Validando comunicacao..." -ForegroundColor Yellow
     $healthCheck = curl.exe -s --connect-timeout 5 "http://$ip/api/edge/health"
     if ($healthCheck -match '"status":"ok"') {
-        Write-Host "    [✓] SUCESSO: O Barco esta online, autenticado via mTLS e operando normalmente!" -ForegroundColor Green
+        Write-Host "    [OK] SUCESSO: O Barco esta online, autenticado via mTLS e operando normalmente!" -ForegroundColor Green
         Write-Host "    - Painel do Capitao: http://$ip/" -ForegroundColor Cyan
         Write-Host "    - Central Dashboard: http://${alb}/" -ForegroundColor Cyan
     } else {
-        Write-Host "    [i] Contêiner iniciando... Verifique em 10 segundos com: curl http://$ip/api/edge/health" -ForegroundColor Yellow
+        Write-Host "    [i] Conteiner iniciando... Verifique em 10 segundos com: curl http://$ip/api/edge/health" -ForegroundColor Yellow
     }
 } finally {
     Pop-Location
